@@ -114,12 +114,13 @@ A sticky **STOP** button halts any motion. Tracking runs on the server, so closi
 
 ### Live video
 
-The tracker sets the camera to scenery mode with auto exposure and prints the stream address:
+Use the SeeStar app on your smartphone to record videos. Just go to Scenery Mode, select Video, and hit Record. Be sure to adjust the gain and exposure time.
+
+Also, the tracker sets the camera to scenery mode with auto exposure and prints the stream address:
 
 ```bash
 ffplay -fflags nobuffer -flags low_delay rtsp://<seestar-ip>:4554/stream
 ```
-You can also use the SeeStar app on your smartphone to record videos. Just go to Scenery Mode, select Video, and hit Record. Be sure to adjust the gain and exposure time.
 ---
 
 ## Live offsets

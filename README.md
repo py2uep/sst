@@ -1,4 +1,14 @@
-# SeeStar Tracker
+> [!WARNING]
+> **Not compatible with the latest Seestar firmware (app v3.5.0, November 30, 2026).**
+>
+> SeeStar Tracker was developed and tested on **firmware 9.75** (Seestar app v3.4.x) with **seestarpy 0.8.0**.
+> The firmware shipped with Seestar app **v3.5.0** changes how the telescope accepts commands
+> (they now appear to require encryption), and seestarpy 0.8.0 can no longer control the mount.
+>
+> **If you want to use this tracker, do not update your Seestar beyond firmware 9.75** until
+> seestarpy adds support for the new firmware. This notice will be updated when that happens.
+>
+># SeeStar Tracker
 
 **Satellite tracking with a ZWO Seestar S50**
 by D. Quintão · PY2UEP · Bauru, Brazil

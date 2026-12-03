@@ -26,7 +26,11 @@ It comes in two parts:
 
 ---
 
+<div align="center">
+
 [![Seestar S50 tracking a satellite](https://img.youtube.com/vi/EcFdEqEWZTo/hqdefault.jpg)](https://www.youtube.com/shorts/EcFdEqEWZTo)
+
+</div>
 
 ## How it works
 

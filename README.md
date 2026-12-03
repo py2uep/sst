@@ -25,12 +25,12 @@ It comes in two parts:
    - **feedback:** a PI correction from the latest mount position, rate-limited;
    - **recovery:** a faster mode if the error grows.
 4. **Two connections.** Positions are read on a second TCP connection, so readings never wait behind motion commands.
-5. **Live offsets.** Keys (terminal) or buttons (panel) shift the aim in Alt, Az and time during the pass, to compensate latency or orbit differences.
+5. **Live offsets.** Keys (terminal) or buttons (panel) shift the aim in Alt, Az and time during the pass, to compensate for latency or orbit differences.
 6. **Analysis.** After the pass, the tracker writes a summary, CSV files and a plot of the tracking error.
 
 ### About the hiccups
 
-The Seestar firmware briefly stops an axis after a period of continuous motion. The measured periods are about 61 s in altitude and 77 s in azimuth, and the counter restarts after a longer stop or a reversal. The tracker detects these stalls and recovers. They show up as small jumps in the image. A command period of 2 s gave the best results in the tests.
+The Seestar firmware briefly stops an axis after a random period of continuous motion. The tracker detects these stalls and recovers. They show up as small jumps in the image. A command period of 2 s gave the best results in the tests.
 
 ---
 

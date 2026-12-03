@@ -119,7 +119,7 @@ The tracker sets the camera to scenery mode with auto exposure and prints the st
 ```bash
 ffplay -fflags nobuffer -flags low_delay rtsp://<seestar-ip>:4554/stream
 ```
-
+You can also use the SeeStar app on your smartphone to record videos. Just go to Scenery Mode, select Video, and hit Record. Be sure to adjust the gain and exposure time.
 ---
 
 ## Live offsets

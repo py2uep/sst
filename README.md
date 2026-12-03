@@ -26,6 +26,8 @@ It comes in two parts:
 
 ---
 
+[![Seestar S50 tracking a satellite](https://img.youtube.com/vi/EcFdEqEWZTo/hqdefault.jpg)](https://www.youtube.com/shorts/EcFdEqEWZTo)
+
 ## How it works
 
 1. **Orbit.** The satellite's orbital elements (TLE) come from Celestrak. Skyfield (SGP4) turns them into an Alt/Az path for your site, sampled every 0.05 s.

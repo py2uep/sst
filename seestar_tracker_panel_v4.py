@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Web panel v3 for seestar_tracker_v4.py — satellite tracking with the ZWO SeeStar S50.
+Web panel v4 for seestar_tracker_v4.py — satellite tracking with the ZWO SeeStar S50.
 
 The panel uses the tracker as a library: the same control loop, analysis and
 output files as the command line. It adds, in the browser:
@@ -16,8 +16,8 @@ Tracking runs in a thread on the server: closing or reloading the page does
 not stop it (the dur_sec watchdog stops the mount if the PC itself fails).
 
 Install:  pip install flask seestarpy skyfield numpy matplotlib
-Run:      python seestar_tracker_panel.py              # http://127.0.0.1:5050
-          python seestar_tracker_panel.py --host 0.0.0.0   # reachable from the LAN (no password!)
+Run:      python seestar_tracker_panel_v4.py              # http://127.0.0.1:5050
+          python seestar_tracker_panel_v4.py --host 0.0.0.0   # reachable from the LAN (no password!)
 Keep seestar_tracker_v4.py in the same folder. Do not run seestar_panel or the
 official app's movement controls at the same time: they compete for the mount.
 """
@@ -1212,7 +1212,7 @@ button.on{background:#1f3550;border-color:var(--acc)}
 #ipinfo{margin-bottom:8px}#ipinfo .ip{font-weight:700;font-variant-numeric:tabular-nums}
 #run .warn{margin-top:2px}
 </style></head><body>
-<header><h1>SeeStar S50 · Satellite Tracker v3</h1><span id="phase">idle</span><span id="hdrmsg" class="quiet"></span>
+<header><h1>SeeStar S50 · Satellite Tracker v4</h1><span id="phase">idle</span><span id="hdrmsg" class="quiet"></span>
 <button id="stop" onclick="stopAll()" title="Sends speed 0 and stops pre-positioning, countdown or tracking">■ STOP</button></header>
 <main>
 <div>
@@ -1616,7 +1616,7 @@ function startStream(){
 
 def main():
     global LOG
-    ap = argparse.ArgumentParser(description="Web panel v3 for seestar_tracker_v4")
+    ap = argparse.ArgumentParser(description="Web panel v4 for seestar_tracker_v4")
     ap.add_argument("--host", default="127.0.0.1",
                     help="Interface to listen on (0.0.0.0 = reachable from the LAN, no password)")
     ap.add_argument("--port", type=int, default=5050)

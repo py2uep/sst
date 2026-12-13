@@ -1,12 +1,5 @@
-> [!WARNING]
-> **Not compatible with the latest Seestar firmware (app v3.5.0, November 30, 2026).**
->
-> SeeStar Tracker was developed and tested on **firmware 9.75** (Seestar app v3.4.x) with **seestarpy 0.8.0**.
-> The firmware shipped with Seestar app **v3.5.0** changes how the telescope accepts commands
-> (they now appear to require encryption), and seestarpy 0.8.0 can no longer control the mount.
->
-> **If you want to use this tracker, do not update your Seestar beyond firmware 9.75** until
-> seestarpy adds support for the new firmware. This notice will be updated when that happens.
+> [!LATEST NEWS]
+> **V4 now compatible with the latest Seestar S50 · firmware 10.03.**
 >
 ># SeeStar Tracker
 
@@ -21,8 +14,8 @@ It comes in two parts:
 
 | File | What it is |
 | --- | --- |
-| `seestar_tracker_v3.py` | The tracker: command line, control loop, analysis and output files |
-| `seestar_tracker_panel_v3.py` | A web panel (Flask) that drives the same tracker from a browser |
+| `seestar_tracker_v4.py` | The tracker: command line, control loop, analysis and output files |
+| `seestar_tracker_panel_v4.py` | A web panel (Flask) that drives the same tracker from a browser |
 
 ---
 
@@ -63,7 +56,7 @@ source .venv/bin/activate            # Windows: .venv\Scripts\activate
 pip install seestarpy==0.8.0 skyfield numpy matplotlib flask
 ```
 
-Put `seestar_tracker_v3.py`, `seestar_tracker_panel_v3.py` and `seestar.pem` in the same folder.
+Put `seestar_tracker_v4.py`, `seestar_tracker_panel_v4.py`, `seestar_link_v4.py` and `seestar.pem` in the same folder.
 
 ---
 
@@ -73,13 +66,13 @@ Put `seestar_tracker_v3.py`, `seestar_tracker_panel_v3.py` and `seestar.pem` in 
 
 ```bash
 # Mount report only (nothing moves)
-python seestar_tracker_v3.py --do status
+python seestar_tracker_v4.py --do status
 
 # List the ISS passes for the next days
-python seestar_tracker_v3.py --norad 25544 --lat -22.315 --lon -49.061 --list
+python seestar_tracker_v4.py --norad 25544 --lat -22.315 --lon -49.061 --list
 
 # Track a pass in real time
-python seestar_tracker_v3.py --norad 25544 --lat -22.315 --lon -49.061 --real-time
+python seestar_tracker_v4.py --norad 25544 --lat -22.315 --lon -49.061 --real-time
 ```
 
 The tracker asks which pass to use and confirms before moving. It then waits for the pass, pre-positions the mount and tracks. `--mode simulation` runs the whole session against the current time without waiting for the real pass.
@@ -87,7 +80,7 @@ The tracker asks which pass to use and confirms before moving. It then waits for
 ### Web panel
 
 ```bash
-python seestar_tracker_panel_v3.py        # open http://127.0.0.1:5050
+python seestar_tracker_panel_v4.py        # open http://127.0.0.1:5050
 ```
 
 The panel has eight blocks:
@@ -155,7 +148,7 @@ Positive offsets add to the mount angle: the mount target is *satellite + offset
 | `--park-at-end` | off | Close the arm after the run |
 | `--do ACTION …` | — | Maintenance only: `status`, `open-arm`, `close-arm`, `sync-time`, `sync-location`, `heater`, `reboot`, `shutdown`... |
 
-`python seestar_tracker_v3.py --help` lists all options.
+`python seestar_tracker_v4.py --help` lists all options.
 
 ---
 

@@ -1,6 +1,7 @@
 > [!LATEST NEWS]
 > **V4 now compatible with the latest Seestar S50 · firmware 10.03.**
->
+
+
 ># SeeStar Tracker
 
 **Satellite tracking with a ZWO Seestar S50**
